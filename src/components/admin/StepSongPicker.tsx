@@ -28,7 +28,7 @@ interface StepSongPickerProps {
   onChange: (song: DraftSongConfig) => void;
 }
 
-const MAX_AUDIO_MB = 8;
+const MAX_AUDIO_MB = 2.5;
 
 export function StepSongPicker({
   heading,
@@ -332,7 +332,7 @@ export function StepSongPicker({
             <p className="text-sm font-semibold text-[#0B3A53]">
               {song.fileName
                 ? `Uploaded: ${song.fileName} ✅`
-                : "Tap to upload MP3 / M4A (preferred, max 8MB)"}
+                : "Tap to upload MP3 / M4A (max 2.5MB, or paste a YouTube link)"}
             </p>
             <p className="mt-1 text-xs text-[#0B3A53]/60">
               Leave empty to use our built-in music-box melody!

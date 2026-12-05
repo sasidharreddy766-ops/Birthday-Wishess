@@ -4,8 +4,8 @@
  */
 export async function compressImageFile(
   file: File,
-  maxDimension = 1200,
-  quality = 0.82
+  maxDimension = 960,
+  quality = 0.72
 ): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();

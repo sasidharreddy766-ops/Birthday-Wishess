@@ -1,4 +1,5 @@
 import fs from "fs/promises";
+import os from "os";
 import path from "path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type {
@@ -14,7 +15,10 @@ import { hashPassword } from "@/lib/auth";
 import { buildDemoBirthday, DEMO_SLUG } from "@/lib/seed";
 import { generateSlug } from "@/lib/slug";
 
-const LOCAL_DB_DIR = path.join(process.cwd(), "data");
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const LOCAL_DB_DIR = IS_VERCEL
+  ? path.join(os.tmpdir(), "birthday-surprise-data")
+  : path.join(process.cwd(), "data");
 const LOCAL_DB_FILE = path.join(LOCAL_DB_DIR, "birthdays.json");
 const LOCAL_UPLOADS_DIR = path.join(process.cwd(), "public", "uploads");
 const SUPABASE_PHOTO_BUCKET = "birthday-photos";
@@ -97,6 +101,17 @@ async function savePhotosLocally(
   slug: string,
   photos: CreateBirthdayPayload["photos"]
 ): Promise<BirthdayPhoto[]> {
+  // Vercel serverless filesystem (/var/task) is read-only; keep compressed data URLs
+  if (IS_VERCEL) {
+    return photos
+      .filter((item) => Boolean(item.dataUrl))
+      .map((item) => ({
+        id: item.id,
+        url: item.dataUrl,
+        line: item.line?.trim() || "Thinking of you today 💙",
+      }));
+  }
+
   const folder = path.join(LOCAL_UPLOADS_DIR, slug);
   await fs.mkdir(folder, { recursive: true });
 
@@ -150,7 +165,7 @@ async function resolveSongLocally(
   }
 
   const decoded = parseDataUrl(trimmed);
-  if (decoded) {
+  if (decoded && !IS_VERCEL) {
     const folder = path.join(LOCAL_UPLOADS_DIR, slug);
     await fs.mkdir(folder, { recursive: true });
     const filename = `${prefix}-${Date.now()}.${decoded.ext}`;
@@ -394,7 +409,7 @@ export async function getBirthdayBySlug(
 
 export async function createBirthday(
   payload: CreateBirthdayPayload
-): Promise<{ slug: string }> {
+): Promise<{ slug: string; storageMode: "supabase" | "ephemeral-tmp" | "local" }> {
   const pinHash = await hashPassword(payload.pin);
   const supabase = getSupabaseAdmin();
   const themeId = normalizeThemeId(payload.themeId);
@@ -466,7 +481,7 @@ export async function createBirthday(
     if (error) {
       throw new Error(`Failed to save birthday: ${error.message}`);
     }
-    return { slug };
+    return { slug, storageMode: "supabase" };
   }
 
   const records = await readLocalRecords();
@@ -521,7 +536,10 @@ export async function createBirthday(
 
   records.push(newRecord);
   await writeLocalRecords(records);
-  return { slug };
+  return {
+    slug,
+    storageMode: IS_VERCEL ? "ephemeral-tmp" : "local",
+  };
 }
 
 export function toLockMetadata(

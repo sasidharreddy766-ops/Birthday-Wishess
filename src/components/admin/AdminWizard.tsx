@@ -85,6 +85,9 @@ export function AdminWizard() {
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [generatedSlug, setGeneratedSlug] = useState<string | null>(null);
+  const [storageMode, setStorageMode] = useState<
+    "supabase" | "ephemeral-tmp" | "local" | null
+  >(null);
 
   const validateSong = (cfg: DraftSongConfig, label: string): string | null => {
     if (!cfg.title.trim()) {
@@ -213,6 +216,7 @@ export function AdminWizard() {
 
       const result = (await response.json()) as {
         slug?: string;
+        storageMode?: "supabase" | "ephemeral-tmp" | "local";
         error?: string;
       };
 
@@ -221,6 +225,7 @@ export function AdminWizard() {
         return;
       }
 
+      setStorageMode(result.storageMode ?? null);
       setGeneratedSlug(result.slug);
     } catch {
       setError("Network error while saving your surprise. Please retry.");
@@ -245,6 +250,7 @@ export function AdminWizard() {
     setPin("");
     setConfirmPin("");
     setGeneratedSlug(null);
+    setStorageMode(null);
     setError(null);
   };
 
@@ -284,7 +290,7 @@ export function AdminWizard() {
           />
         </div>
 
-        <div className="mt-3 flex gap-1 overflow-x-auto pb-1">
+        <div className="mt-3 flex gap-1 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
           {STEP_LABELS.map((label, idx) => {
             const num = idx + 1;
             const active = num === step;
@@ -391,6 +397,7 @@ export function AdminWizard() {
             {step === 11 && (
               <Step7Generate
                 slug={generatedSlug}
+                storageMode={storageMode}
                 recipientName={details.name}
                 isSubmitting={isSubmitting}
                 onGenerate={() => void handleGenerate()}

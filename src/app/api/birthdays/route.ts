@@ -106,7 +106,7 @@ export async function POST(request: Request) {
     const themeId: ThemeId =
       body.themeId && body.themeId in THEMES ? body.themeId : "sky-blue";
 
-    const { slug } = await createBirthday({
+    const { slug, storageMode } = await createBirthday({
       themeId,
       details: {
         name: name.trim(),
@@ -143,7 +143,7 @@ export async function POST(request: Request) {
       pin: body.pin,
     });
 
-    return NextResponse.json({ slug }, { status: 201 });
+    return NextResponse.json({ slug, storageMode }, { status: 201 });
   } catch (error) {
     const message =
       error instanceof Error ? error.message : "Failed to create surprise.";

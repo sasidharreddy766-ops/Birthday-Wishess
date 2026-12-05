@@ -7,6 +7,7 @@ import { Check, Copy, Download, ExternalLink, Sparkles } from "lucide-react";
 
 interface Step7GenerateProps {
   slug: string | null;
+  storageMode?: "supabase" | "ephemeral-tmp" | "local" | null;
   recipientName: string;
   isSubmitting: boolean;
   onGenerate: () => void;
@@ -15,6 +16,7 @@ interface Step7GenerateProps {
 
 export function Step7Generate({
   slug,
+  storageMode,
   recipientName,
   isSubmitting,
   onGenerate,
@@ -130,6 +132,15 @@ export function Step7Generate({
           Send this private link or print the QR code on a birthday card!
         </p>
       </div>
+
+      {storageMode === "ephemeral-tmp" && (
+        <div className="rounded-2xl border border-[#FFC93C] bg-[#FFC93C]/20 px-4 py-3 text-left text-xs font-medium text-[#7A4A1E]">
+          <strong>Preview Mode on Vercel:</strong> Supabase keys are not set in
+          Vercel Environment Variables yet, so this page is stored in temporary
+          server memory (<code>/tmp</code>). Connect Supabase in Vercel Settings
+          for permanent sharing!
+        </div>
+      )}
 
       <div className="flex flex-col items-stretch gap-2 rounded-2xl border border-[#B8EFFF] bg-white/85 p-3 sm:flex-row sm:items-center">
         <input
