@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#E3F8FF"/>
+  <circle cx="130" cy="140" r="90" fill="#B8EFFF"/>
+  <circle cx="480" cy="430" r="110" fill="#B8EFFF"/>
+  <polygon points="245,330 355,330 300,485" fill="#FFC93C" stroke="#7A4A1E" stroke-width="7"/>
+  <circle cx="275" cy="295" r="50" fill="#5CDBFF"/>
+  <circle cx="325" cy="295" r="50" fill="#FF9EC7"/>
+  <circle cx="300" cy="245" r="52" fill="#FFF7D6"/>
+  <text x="300" y="150" text-anchor="middle" font-size="62">🍦</text>
+  <text x="300" y="545" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="28" fill="#0B3A53">Ice Cream Run</text>
+</svg>

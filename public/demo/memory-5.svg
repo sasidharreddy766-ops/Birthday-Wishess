@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#E3F8FF"/>
+  <path d="M0 390 Q300 310 600 390 L600 600 L0 600 Z" fill="#3FA34D" opacity="0.28"/>
+  <rect x="140" y="290" width="320" height="160" rx="20" fill="#FFFFFF" stroke="#00C8FF" stroke-width="8"/>
+  <line x1="140" y1="345" x2="460" y2="345" stroke="#8CE5FF" stroke-width="10"/>
+  <line x1="250" y1="290" x2="250" y2="450" stroke="#8CE5FF" stroke-width="10"/>
+  <line x1="350" y1="290" x2="350" y2="450" stroke="#8CE5FF" stroke-width="10"/>
+  <text x="300" y="220" text-anchor="middle" font-size="72">🧺</text>
+  <text x="300" y="545" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="28" fill="#0B3A53">Park Picnic Vibes</text>
+</svg>

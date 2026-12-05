@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#B8EFFF"/>
+  <rect x="130" y="150" width="160" height="160" rx="28" fill="#FFFFFF" stroke="#0B3A53" stroke-width="8"/>
+  <circle cx="180" cy="200" r="13" fill="#00C8FF"/>
+  <circle cx="240" cy="260" r="13" fill="#00C8FF"/>
+  <circle cx="210" cy="230" r="13" fill="#0B3A53"/>
+  <rect x="310" y="230" width="160" height="160" rx="28" fill="#FFF9E6" stroke="#0B3A53" stroke-width="8"/>
+  <circle cx="360" cy="280" r="13" fill="#FFC93C"/>
+  <circle cx="420" cy="280" r="13" fill="#FFC93C"/>
+  <circle cx="360" cy="340" r="13" fill="#FFC93C"/>
+  <circle cx="420" cy="340" r="13" fill="#FFC93C"/>
+  <text x="300" y="545" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="28" fill="#0B3A53">Rainy Day Games</text>
+</svg>

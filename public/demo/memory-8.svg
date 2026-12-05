@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#E3F8FF"/>
+  <rect x="145" y="220" width="90" height="220" rx="14" fill="#00C8FF"/>
+  <rect x="255" y="180" width="90" height="260" rx="14" fill="#FFC93C"/>
+  <rect x="365" y="205" width="90" height="235" rx="14" fill="#5CDBFF"/>
+  <text x="300" y="135" text-anchor="middle" font-size="64">📚</text>
+  <text x="300" y="545" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="28" fill="#0B3A53">Bookstore Treasure Hunt</text>
+</svg>

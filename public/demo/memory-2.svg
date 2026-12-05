@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8CE5FF"/>
+      <stop offset="55%" stop-color="#FFC93C" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#5CDBFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g2)"/>
+  <circle cx="300" cy="270" r="95" fill="#FFC93C"/>
+  <path d="M0 370 Q160 320 320 365 T600 355 L600 600 L0 600 Z" fill="#0B3A53" opacity="0.16"/>
+  <path d="M80 490 Q300 370 520 490" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-dasharray="18 14"/>
+  <text x="300" y="295" text-anchor="middle" font-size="68">🌅</text>
+  <text x="300" y="545" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="28" fill="#0B3A53">Road Trip Sunset</text>
+</svg>

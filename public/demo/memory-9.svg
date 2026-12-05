@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#B8EFFF"/>
+  <rect x="175" y="280" width="250" height="145" rx="28" fill="#FFFFFF" stroke="#0B3A53" stroke-width="8"/>
+  <path d="M175 320 Q215 350 255 320 Q300 350 345 320 Q385 350 425 320" fill="none" stroke="#FFC93C" stroke-width="14" stroke-linecap="round"/>
+  <rect x="290" y="185" width="20" height="95" rx="8" fill="#00C8FF"/>
+  <ellipse cx="300" cy="165" rx="14" ry="22" fill="#FFC93C"/>
+  <text x="300" y="545" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="28" fill="#0B3A53">Birthday Cake Bake</text>
+</svg>

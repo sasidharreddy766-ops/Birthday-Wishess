@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#8CE5FF"/>
+  <path d="M0 370 Q150 340 300 370 T600 370 L600 600 L0 600 Z" fill="#FFE6A3"/>
+  <path d="M0 345 Q150 315 300 345 T600 345" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+  <text x="300" y="255" text-anchor="middle" font-size="84">🐚</text>
+  <text x="300" y="545" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="28" fill="#0B3A53">Beach Breeze &amp; Shells</text>
+</svg>
