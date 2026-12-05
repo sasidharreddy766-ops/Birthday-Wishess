@@ -36,17 +36,32 @@ if errorlevel 1 (
 )
 
 echo Pushing to https://github.com/sasidharreddy766-ops/Birthday-Wishess.git ...
-echo ^(If a GitHub sign-in window pops up, sign in as sasidharreddy766-ops^)
 git push -u origin main
+if not errorlevel 1 goto push_ok
 
-if errorlevel 1 (
-  echo.
-  echo Push did not complete. If the repo already has an initial commit on GitHub,
-  echo try running: git pull --rebase origin main ^&^& git push -u origin main
-  echo.
-) else (
-  echo.
-  echo Successfully pushed to GitHub!
-  echo.
-)
+echo.
+echo ========================================================================
+echo Push failed ^(likely wrong GitHub account cached in Windows^).
+echo Clearing saved git:https://github.com login so you can sign in as
+echo sasidharreddy766-ops ...
+echo ========================================================================
+cmdkey /delete:git:https://github.com >nul 2>nul
+echo.
+echo Retrying push — please sign in as sasidharreddy766-ops in the popup!
+git push -u origin main
+if not errorlevel 1 goto push_ok
+
+echo.
+echo Still could not push. If the repo already has commits on GitHub, run:
+echo   git pull --rebase origin main
+echo   git push -u origin main
+echo Or add SASIDHARREDDY901 as a Collaborator on sasidharreddy766-ops/Birthday-Wishess.
+echo.
+pause
+exit /b 1
+
+:push_ok
+echo.
+echo Successfully pushed to https://github.com/sasidharreddy766-ops/Birthday-Wishess !
+echo.
 pause
