@@ -35,27 +35,15 @@ if errorlevel 1 (
   echo No new changes to commit.
 )
 
+echo Syncing with remote branch ^(if any^)...
+git pull --rebase origin main 2>nul
+
 echo Pushing to https://github.com/sasidharreddy766-ops/Birthday-Wishess.git ...
 git push -u origin main
 if not errorlevel 1 goto push_ok
 
 echo.
-echo ========================================================================
-echo Push failed ^(likely wrong GitHub account cached in Windows^).
-echo Clearing saved git:https://github.com login so you can sign in as
-echo sasidharreddy766-ops ...
-echo ========================================================================
-cmdkey /delete:git:https://github.com >nul 2>nul
-echo.
-echo Retrying push — please sign in as sasidharreddy766-ops in the popup!
-git push -u origin main
-if not errorlevel 1 goto push_ok
-
-echo.
-echo Still could not push. If the repo already has commits on GitHub, run:
-echo   git pull --rebase origin main
-echo   git push -u origin main
-echo Or add SASIDHARREDDY901 as a Collaborator on sasidharreddy766-ops/Birthday-Wishess.
+echo Push failed. Check the error message above and screenshot it if you need help!
 echo.
 pause
 exit /b 1
